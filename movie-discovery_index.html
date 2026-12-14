@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101011" />
+    <meta
+      name="description"
+      content="Find your next favorite film. Discover what's worth watching on Reelgood."
+    />
+    <title>Reelgood — Find your next favorite</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101011'/%3E%3Ctext x='10' y='23' fill='%23e5b968' font-size='24' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Reelgood home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>reelgood<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="discover">Discover</button>
+          <button class="nav-link" data-view="watchlist">
+            My watchlist <span class="watchlist-count" id="watchlist-count">0</span>
+          </button>
+        </nav>
+        <div class="topbar-note"><span class="online-dot"></span> Your next movie night starts here</div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <img
+            class="hero-image"
+            src=""
+            alt=""
+          />
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-line"></span> TONIGHT'S PICK</p>
+            <h1 id="hero-title">A little wonder<br />goes a long way.</h1>
+            <p class="hero-copy">
+              A world unlike any other. One unforgettable journey. Your next great watch is waiting.
+            </p>
+            <div class="hero-meta">
+              <span class="rating"><span aria-hidden="true">★</span> 8.3</span>
+              <span>2024</span><span class="meta-divider"></span><span>Adventure</span>
+            </div>
+            <div class="hero-actions">
+              <button class="button button-primary" id="hero-details">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z" /></svg>
+                Explore film
+              </button>
+              <button class="button button-quiet" id="hero-save" aria-label="Add Dune: Part Two to watchlist">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21z" /></svg>
+                <span>Watchlist</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-caption"><span>01</span><span class="caption-rule"></span><span>EDITOR'S CHOICE</span></div>
+        </section>
+
+        <section class="content-section" id="catalog">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow section-eyebrow" id="section-kicker">CURATED FOR YOU</p>
+              <h2 id="section-title">Find your next favorite.</h2>
+              <p class="section-description" id="section-description">A handpicked collection for every kind of night.</p>
+            </div>
+            <div class="catalog-tools">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+                <input id="search-input" type="search" placeholder="Find a film..." aria-label="Search movies" />
+                <kbd>/</kbd>
+              </label>
+              <label class="sort-select filter-select">
+                <span class="sr-only">Filter by release year</span>
+                <select id="year-filter">
+                  <option value="all">Any year</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2019">2019</option>
+                  <option value="2014">2014</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </label>
+              <label class="sort-select filter-select">
+                <span class="sr-only">Filter by minimum rating</span>
+                <select id="rating-filter">
+                  <option value="0">Any rating</option>
+                  <option value="7.5">7.5+</option>
+                  <option value="8">8.0+</option>
+                  <option value="8.5">8.5+</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </label>
+              <label class="sort-select">
+                <span class="sr-only">Sort movies</span>
+                <select id="sort-select">
+                  <option value="popular">Most popular</option>
+                  <option value="rating">Top rated</option>
+                  <option value="newest">Newest first</option>
+                  <option value="az">A to Z</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </label>
+            </div>
+          </div>
+
+          <div class="genre-row" id="genre-filters" aria-label="Filter by genre">
+            <button class="genre-chip selected" data-genre="All">All films</button>
+            <button class="genre-chip" data-genre="Drama">Drama</button>
+            <button class="genre-chip" data-genre="Sci-Fi">Sci-Fi</button>
+            <button class="genre-chip" data-genre="Adventure">Adventure</button>
+            <button class="genre-chip" data-genre="Thriller">Thriller</button>
+            <button class="genre-chip" data-genre="Comedy">Comedy</button>
+            <button class="genre-chip" data-genre="Animation">Animation</button>
+          </div>
+
+          <div class="results-line">
+            <p id="results-label">A few good picks <span>·</span> <span id="results-count">12 films</span></p>
+            <button class="clear-filters" id="clear-filters" hidden>Clear filters</button>
+          </div>
+          <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon">✳</span>
+            <h3>No films found</h3>
+            <p>Try another title or clear your filters to explore the full collection.</p>
+            <button class="button button-primary" id="empty-reset">Show all films</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">R</span><span>reelgood<span class="brand-period">.</span></span></a>
+        <p>Good films. Great nights.</p>
+        <span class="footer-year">A little movie magic, every day.</span>
+      </footer>
+    </div>
+
+    <dialog class="movie-dialog" id="movie-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="Close movie details">×</button>
+      <div class="dialog-backdrop" id="dialog-backdrop"></div>
+      <div class="dialog-body">
+        <p class="eyebrow section-eyebrow">THE MOVIE</p>
+        <h2 id="dialog-title"></h2>
+        <div class="dialog-meta" id="dialog-meta"></div>
+        <p class="dialog-overview" id="dialog-overview"></p>
+        <div class="dialog-actions">
+          <a class="button button-primary" id="trailer-link" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z" /></svg>
+            Find trailer
+          </a>
+          <button class="button button-outline" id="dialog-save"></button>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
